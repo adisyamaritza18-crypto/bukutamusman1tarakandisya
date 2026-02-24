@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Tamu Digital SMA Negeri 1 Tarakan</title>
+    <style>
+        :root { --primary: #2c3e50; --secondary: #34495e; --accent: #3498db; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: var(--primary); }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        
+        button { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+
+        .table-container { margin-top: 30px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 12px; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        
+        .header-school { text-align: center; border-bottom: 2px solid var(--primary); margin-bottom: 20px; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-school">
+        <h2>BUKU TAMU DIGITAL SMA NEGERI 1 TARAKAN</h2>
+        <p>Silakan isi data kunjungan Anda di bawah ini</p>
+    </div>
+
+    <form id="guestForm">
+        <div class="form-group">
+            <label>Nama Lengkap:</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso">
+        </div>
+        <div class="form-group">
+            <label>Instansi / Asal:</label>
+            <input type="text" id="asal" required placeholder="Contoh: Dinas Pendidikan / Wali Murid">
+        </div>
+        <div class="form-group">
+            <label>Keperluan:</label>
+            <select id="keperluan">
+                <option value="Dinas">Urusan Dinas</option>
+                <option value="Wali Murid">Pertemuan Wali Murid</option>
+                <option value="Alumni">Legalisir Ijazah</option>
+                <option value="Lainnya">Lain-lain</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Pesan/Keterangan:</label>
+            <textarea id="pesan" rows="3" placeholder="Tuliskan detail keperluan..."></textarea>
+        </div>
+        <button type="submit">Simpan Kehadiran</button>
+    </form>
+
+    <div class="table-container">
+        <h3>Daftar Kunjungan Hari Ini</h3>
+        <table id="guestTable">
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Nama</th>
+                    <th>Asal</th>
+                    <th>Keperluan</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody id="guestBody">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const guestForm = document.getElementById('guestForm');
+    const guestBody = document.getElementById('guestBody');
+
+    // Menangani Submit Form
+    guestForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Ambil Nilai
+        const nama = document.getElementById('nama').value;
+        const asal = document.getElementById('asal').value;
+        const keperluan = document.getElementById('keperluan').value;
+        const pesan = document.getElementById('pesan').value;
+        
+        // Ambil Waktu Sekarang
+        const waktu = new Date().toLocaleString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+        // Buat Baris Tabel Baru
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${waktu}</td>
+            <td>**${nama}**</td>
+            <td>${asal}</td>
+            <td>${keperluan}</td>
+            <td>${pesan}</td>
+        `;
+
+        // Masukkan ke Tabel (Baris terbaru di atas)
+        guestBody.insertBefore(row, guestBody.firstChild);
+
+        // Reset Form
+        guestForm.reset();
+        alert('Data berhasil disimpan. Terima kasih!');
+    });
+</script>
+
+</body>
+</html>
